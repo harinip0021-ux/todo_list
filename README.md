@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 📝 Django Todo List – Task Manager
 
 A simple and user-friendly **Todo List / Task Manager web application** built using Python and Django. This project helps users organize daily activities, manage tasks, track progress, and improve productivity.
@@ -181,3 +182,6 @@ Project Repository: [Todo List – GitHub](https://github.com/harinip0021-ux/tod
 ---
 
 ⭐ If you find this project useful, feel free to explore the repository!
+=======
+# todo_list
+>>>>>>> 527f5e7 (Initial commit)
