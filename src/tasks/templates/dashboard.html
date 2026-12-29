@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <h1>Dashboard</h1>
+    <p class="dashboard-subtitle">Manage your daily tasks easily</p>
+
+    <div class="dashboard-cards">
+
+        <div class="dash-card total">
+            <h3>Total Tasks</h3>
+            <h2>{{ total_tasks }}</h2>
+        </div>
+
+        <div class="dash-card todo">
+            <h3>To Do</h3>
+            <h2>{{ todo_tasks }}</h2>
+        </div>
+
+        <div class="dash-card progress">
+            <h3>In Progress</h3>
+            <h2>{{ in_progress_tasks }}</h2>
+        </div>
+
+        <div class="dash-card completed">
+            <h3>Completed</h3>
+            <h2>{{ completed_tasks }}</h2>
+        </div>
+
+        <div class="dash-card high">
+            <h3>High Priority</h3>
+            <h2>{{ high_priority_tasks }}</h2>
+        </div>
+
+    </div>
+
+<!-- ADD TASK COMPLETION HERE -->
+
+ <div class="progress-section">
+
+       <h2>Task Completion</h2>
+
+
+<div class="progress-bar">
+    <div class="progress-fill"
+         style="width: {{ completion_percentage }}%;">
+    </div>
+</div>
+
+<p>{{ completion_percentage }}% Completed</p>
+    
+</div>
+<!-- YOUR EXISTING RECENT TASKS SECTION -->
+
+<div class="recent-section">
+    <h2>Recent Tasks</h2>
+    <!-- Your existing table -->
+
+        <table class="dashboard-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Assigned To</th>
+                    <th>Due Date</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for task in recent_tasks %}
+                <tr>
+                    <td>{{ task.title }}</td>
+                    <td>{{ task.assignee }}</td>
+                    <td>{{ task.due_date|date:"d-m-Y" }}</td>
+                    <td>{{ task.priority }}</td>
+                    <td> {% if task.status == 'To Do' %}
+                      <span class="status-badge status-todo">To Do</span>
+
+                     {% elif task.status == 'In Progress' %}
+                      <span class="status-badge status-progress">In Progress</span>
+
+                     {% elif task.status == 'Completed' %}
+                      <span class="status-badge status-completed">Completed</span>
+                     {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No tasks available</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{% url 'task_list' %}" class="view-tasks-btn">
+            View All Tasks
+        </a>
+
+    </div>
+
+</div>
+</body>
+</html>
+
+{% endblock %}

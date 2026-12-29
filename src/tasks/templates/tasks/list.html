@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+</head>
+<body>
+    
+{% extends 'base.html' %}
+{% block content %}
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert-message {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+<div class="top-container">
+  <h1>Task Manager</h1>
+  <p>Organize your daily activities</p>
+
+  <h2>My Tasks</h2>
+
+ <button type="submit"> <a href="{% url 'create_task' %}">+ Add New Task</a></button>
+
+ <form method="GET" class="filter-form">
+
+    <input type="text"
+           name="search"
+           placeholder="Search task..."
+           value="{{ search }}">
+
+    <select name="status">
+        <option value="">All Status</option>
+        <option value="To Do" {% if status == 'To Do' %}selected{% endif %}>To Do</option>
+        <option value="In Progress" {% if status == 'In Progress' %}selected{% endif %}>In Progress</option>
+        <option value="Completed" {% if status == 'Completed' %}selected{% endif %}>Completed</option>
+    </select>
+
+    <select name="priority">
+        <option value="">All Priority</option>
+        <option value="Low" {% if priority == 'Low' %}selected{% endif %}>Low</option>
+        <option value="Medium" {% if priority == 'Medium' %}selected{% endif %}>Medium</option>
+        <option value="High" {% if priority == 'High' %}selected{% endif %}>High</option>
+    </select>
+
+    <select name="category">
+        <option value="">All Categories</option>
+
+        {% for category in categories %}
+            <option value="{{ category.id }}">
+                {{ category.name }}
+            </option>
+        {% endfor %}
+
+    </select>
+    <button type="submit">Search/Filter</button>
+    <a class="reset-btn" href="{% url 'task_list' %}" >↻ </a>
+
+ </form>
+</div>
+
+<br>
+<form method="POST" action="{% url 'bulk_delete' %}">
+    {% csrf_token %}
+
+<table class="dashboard-table">
+<thead>
+<tr>
+    <th><input type="checkbox" id="select-all"></th>
+    <th>ID</th>
+    <th>Task Title</th>
+    <th>Description</th>
+    <th>Assignee</th>
+    <th>Priority</th>
+    <th>Status</th>
+    <th>Category</th>
+    <th>Created At</th>
+    <th>Updated At</th>
+    <th>Due Date</th>
+    <th>Completed Date</th>
+    <th>Actions</th>
+</tr>
+</thead>
+<tbody>
+{% for task in page_obj %}
+
+<tr>
+    <td><input type="checkbox" name="tasks_ids" value="{{ task.id }}" class="task-checkbox"></td>
+    <td>{{ forloop.counter }}</td>
+
+    <td>{{ task.title }}</td>
+    <td>{{ task.description }}</td>
+    <td>{{ task.assignee }}</td>
+
+
+    <td>
+        <span class="priority {{ task.priority|lower }}">
+            {{ task.priority }}
+        </span>
+    </td>
+
+    <td>
+        <span class="status {{ task.status|slugify }}">
+            {{ task.status }}
+        </span>
+    </td>
+    
+    <td>
+        {% if task.category %}
+         {{ task.category.name }}
+        {% else %}
+           No Category
+        {% endif %}
+    </td>
+    <td>{{ task.created_at|date:"d-m-Y H:i" }}</td>
+   <td>{{ task.updated_at|date:"d-m-Y H:i" }}</td>
+
+    <td>{{ task.due_date|date:"d-m-Y" }}</td>
+    <td>
+    {% if task.completed_at %}
+        {{ task.completed_at|date:"d-m-Y H:i" }}
+    {% else %}
+        -
+    {% endif %}
+    </td>
+<td>
+    <div class="action-buttons">
+
+        <a href="{% url 'update_task' task.id %}" class="edit-btn">
+            ✏️ 
+        </a>
+
+        <a href="{% url 'delete_task' task.id %}" class="delete-btn">
+            🗑️ 
+        </a>
+
+    </div>
+</td>
+
+{% empty %}
+
+<tr>
+    <td colspan="7">No tasks found</td>
+</tr>
+
+{% endfor %}
+</tbody>
+</table>
+
+    <br>
+
+    <button type="submit"
+            name="action"
+            value="delete_selected"
+            class="delete-btn"
+            onclick="return confirm('Delete selected tasks?')">
+        🗑 Delete Selected
+    </button>
+
+    <button type="submit"
+            name="action"
+            value="delete_all"
+            class="delete-btn"
+            onclick="return confirm('Are you sure you want to delete ALL tasks?')">
+        🗑 Delete All
+    </button>
+</form>
+
+<p>Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ page_obj.paginator.count }} tasks</p>
+
+<div class="pagination">
+
+    {% if page_obj.has_previous %}
+        <a href="?page=1&status={{ status }}&priority={{ priority }}&search={{ search }}">First</a>
+        <a href="?page={{ page_obj.previous_page_number }}&status={{ status }}&priority={{ priority }}&search={{ search }}">Previous</a>
+    {% endif %}
+
+    <span>
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&status={{ status }}&priority={{ priority }}&search={{ search }}">Next</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}&status={{ status }}&priority={{ priority }}&search={{ search }}">Last</a>
+    {% endif %}
+
+</div>
+
+{% endblock %}
+</body>
+</html>

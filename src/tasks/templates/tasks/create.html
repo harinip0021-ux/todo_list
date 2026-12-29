@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Task</title>
+</head>
+<body>
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="task-form">
+
+    <h1>Create New Task</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="save-btn">Save Task</button>
+
+        <a href="{% url 'task_list' %}" class="cancel-btn">Cancel</a>
+    </form>
+
+</div>
+
+{% endblock %}
+</body>
+</html>
