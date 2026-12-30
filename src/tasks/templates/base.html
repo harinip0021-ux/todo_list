@@ -4,6 +4,7 @@
     <title>Task Manager</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/script.js' %}" defer></script>
 </head>
 <body>
 
@@ -14,6 +15,7 @@
     <p>Plan • Organize • Complete</p>
 
     <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
+    <a href="{% url 'profile' %}"> 👤 My Profile</a>
     <a href="{% url 'task_list' %}">📋 All Tasks</a>
     <a href="{% url 'create_task' %}">➕ Add Task</a>
     <a href="{% url 'task_list' %}?status=Completed">✔ Completed</a>
@@ -27,6 +29,51 @@
 </div>
 
 <div class="main-content">
+<div class="account-menu">
+
+    <button class="account-btn" onclick="toggleAccount()">
+        👤 Account ▾
+    </button>
+
+    <div class="account-dropdown" id="accountDropdown">
+
+        {% if user.is_authenticated %}
+
+            <div class="account-info">
+                <h4>{{ user.username }}</h4>
+                <p>My Task Manager Account</p>
+            </div>
+
+            <hr>
+
+            <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="dropdown-logout">
+                    🚪 Logout
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">🔑 Login</a>
+            <a href="{% url 'register' %}">📝 Create Account</a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+<div class="main-content">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
 
     {% block content %}
     {% endblock %}

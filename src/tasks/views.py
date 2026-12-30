@@ -5,8 +5,10 @@ from django.core.paginator import Paginator
 from django.utils import timezone
 from django.contrib import messages
 from django.db.models import Q
-from django.contrib.auth.models import User
-from django.contrib.auth import logout
+from django.contrib.auth import login, logout,update_session_auth_hash
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, PasswordChangeForm
+from django.contrib.auth.decorators import login_required
+from .forms import ProfileForm
 
 # CREATE
 def create_task(request):
@@ -24,6 +26,7 @@ def create_task(request):
 
 
 # READ
+@login_required
 def task_list(request):
     tasks = Task.objects.all().order_by('-created_at')
     categories = Category.objects.all()
@@ -169,39 +172,92 @@ def bulk_delete(request):
             messages.success(request, "All tasks deleted successfully!")
 
     return redirect('task_list')
-from django.shortcuts import render, redirect
-from django.contrib.auth.models import User
-from django.contrib import messages
-
 
 def register(request):
 
     if request.method == 'POST':
+        form = UserCreationForm(request.POST)
 
-        username = request.POST.get('username')
-        password = request.POST.get('password')
-        confirm_password = request.POST.get('confirm_password')
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
 
-        if password != confirm_password:
-            messages.error(request, "Passwords do not match")
+            return redirect('task_list')
 
-        elif User.objects.filter(username=username).exists():
-            messages.error(request, "Username already exists")
+    else:
+        form = UserCreationForm()
 
-        else:
-            User.objects.create_user(
-                username=username,
-                password=password
-            )
+    return render(request, 'registration/register.html', {
+        'form': form
+    })
 
-            messages.success(request, "Account created successfully")
+def user_login(request):
 
-            return redirect('login')
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
 
-    return render(request, 'tasks/register.html')
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
 
-def logout_view(request):
+            return redirect('task_list')
 
+    else:
+        form = AuthenticationForm()
+
+    return render(request, 'registration/login.html', {
+        'form': form
+    })
+
+def user_logout(request):
     logout(request)
-
     return redirect('login')
+
+@login_required
+def profile(request):
+    user = request.user
+
+    return render(request, 'registration/profile.html', {
+        'user': user
+    })
+@login_required
+def edit_profile(request):
+
+    if request.method == 'POST':
+        form = ProfileForm(
+            request.POST,
+            instance=request.user
+        )
+
+        if form.is_valid():
+            form.save()
+            return redirect('profile')
+
+    else:
+        form = ProfileForm(instance=request.user)
+
+    return render(request, 'registration/edit-profile.html', {
+        'form': form
+    })
+
+@login_required
+def change_password(request):
+
+    if request.method == 'POST':
+        form = PasswordChangeForm(request.user, request.POST)
+
+        if form.is_valid():
+            user = form.save()
+
+            update_session_auth_hash(request, user)
+
+            messages.success(request, 'Password changed successfully!')
+
+            return redirect('profile')
+
+    else:
+        form = PasswordChangeForm(request.user)
+
+    return render(request, 'registration/change_password.html', {
+        'form': form
+    })

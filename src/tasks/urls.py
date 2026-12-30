@@ -10,15 +10,9 @@ urlpatterns = [
     path('dashboard/', views.dashboard, name='dashboard'),
     path('bulk-delete/', views.bulk_delete, name='bulk_delete'),
     path('register/', views.register, name='register'),
-
-    path(
-        'login/',
-        auth_views.LoginView.as_view(
-            template_name='registration/login.html'
-        ),
-        name='login'
-    ),
-
-    path('logout/', views.logout_view, name='logout'),
-
+    path('login/', views.user_login, name='login'),
+    path('logout/', views.user_logout, name='logout'),
+    path('profile/', views.profile, name='profile'),
+    path('edit-profile/', views.edit_profile, name='edit_profile'),
+    path('change-password/', views.change_password, name='change_password'),
 ]
