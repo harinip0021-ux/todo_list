@@ -296,8 +296,8 @@ tr:hover {
 /* Update Button */
 
 .update-btn {
-    background: #c9ddf9;
-    color: #315b91;
+    background:#d9c8f5;
+    color: #55349a;
     padding: 12px 25px;
     border: none;
     border-radius: 8px;
@@ -307,12 +307,13 @@ tr:hover {
 /* Cancel Button */
 
 .cancel-btn {
-    background: #eee6fa;
+    background: #d9c8f5;
     color: #55349a;
-    padding: 12px 20px;
+    padding: 12px 25px;
     text-decoration: none;
     border-radius: 8px;
     margin-left: 10px;
+    cursor: pointer;
 }
 
 /* Delete Box */
@@ -357,7 +358,7 @@ tr:hover {
 }
 
 .update-btn:hover {
-    background: #b6d0f3;
+    background: #c7b1ed;
 }
 
 .cancel-btn:hover {
@@ -929,12 +930,6 @@ tr:hover {
     background: #574bdb;
 }
 
-.cancel-btn {
-    display: block;
-    margin-top: 15px;
-    color: #6c63ff;
-    text-decoration: none;
-}
 .profile-card form p {
     text-align: left;
     margin-bottom: 20px;
@@ -975,6 +970,11 @@ tr:hover {
 
 .password-help ul {
     padding-left: 20px;
+}
+.cancel-btn {
+    margin-top: 10px;
+    width: fit-content;
+    align-self: center;
 }
 
 .error-message {
@@ -1022,4 +1022,24 @@ tr:hover {
     border: none;
     cursor: pointer;
     font-size: 18px;
+}
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.save-btn {
+    width: 100%;
+}
+
+.cancel-btn {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    background: #d9c9f5;
+    color: #4b3285;
+    border-radius: 8px;
+    text-decoration: none;
 }

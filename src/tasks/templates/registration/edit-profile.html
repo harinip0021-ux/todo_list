@@ -35,13 +35,15 @@
                 {{ form.email }}
             </div>
 
-            <button type="submit" class="profile-btn">
-                💾 Save Changes
-            </button>
+            <div class="button-group">
+               <button type="submit" class="save-btn">
+                   💾 Save Changes
+                </button>
 
-            <a href="{% url 'profile' %}" class="cancel-btn">
-                Cancel
-            </a>
+                <a href="{% url 'dashboard' %}" class="cancel-btn">
+                    Cancel
+                </a>
+            </div>
 
         </form>
 

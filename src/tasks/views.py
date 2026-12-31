@@ -26,7 +26,6 @@ def create_task(request):
 
 
 # READ
-@login_required
 def task_list(request):
     tasks = Task.objects.all().order_by('-created_at')
     categories = Category.objects.all()

@@ -4,7 +4,9 @@
     <title>Login</title>
 </head>
 <body>
+{% extends 'base.html' %}
 
+{% block content %}
 <h2>Login to Todo List</h2>
 
 <form method="POST">
@@ -20,5 +22,6 @@
     <a href="{% url 'register' %}">Create Account</a>
 </p>
 
+{% endblock %}
 </body>
 </html>

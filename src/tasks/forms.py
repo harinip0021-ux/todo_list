@@ -18,12 +18,8 @@ class TaskForm(forms.ModelForm):
 
         widgets = {
             'due_date': forms.DateInput(attrs={'type': 'date'}),
-            'assignee': forms.Select(attrs={
-                'class': 'form-control'
-            }),
         }
-
-from django import forms
+        
 from django.contrib.auth.models import User
 
 
